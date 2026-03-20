@@ -1,0 +1,9 @@
+RESUMEN DEL ANÁLISIS SNR
+========================================
+
+Mejor precisión: 0.9383 en SNR 0 dB
+Peor precisión: 0.8765 en SNR -2 dB
+Precisión promedio: 0.9111
+Desviación estándar: 0.0215
+SNR óptimo: 0 dB
+Correlación SNR-Precisión: 0.202

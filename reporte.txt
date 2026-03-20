@@ -1,0 +1,96 @@
+REPORTE DE ENTRENAMIENTO - CLASIFICACIÓN DE SEÑALES RADAR
+=====================================================
+Fecha: 19/05/2025
+Modelo: Daubechies 3 (db3)
+
+1. CONFIGURACIÓN DEL DATASET
+---------------------------
+- Total de muestras en dataset: 567,000
+- Muestras por clase: 25,677
+- Distribución de clases:
+  * AM_combined: 77,031 muestras
+  * BPSK_SATCOM: 25,677 muestras
+  * FMCW_Radar Altimeter: 25,677 muestras
+  * PULSED_Air-Ground-MTI: 25,677 muestras
+  * PULSED_Airborne-detection: 25,677 muestras
+  * PULSED_Airborne-range: 25,677 muestras
+  * PULSED_Ground mapping: 25,677 muestras
+
+División del dataset:
+- Entrenamiento: 161,765 muestras (70%)
+- Validación: 34,664 muestras (15%)
+- Prueba: 34,664 muestras (15%)
+
+2. ARQUITECTURA DEL MODELO
+-------------------------
+Capas:
+1. Dense (256 neuronas) + BatchNorm + Dropout
+2. Dense (128 neuronas) + BatchNorm + Dropout
+3. Dense (7 neuronas) - Capa de salida
+
+Parámetros:
+- Total: 165,127
+- Entrenables: 164,359
+- No entrenables: 768
+
+3. PARÁMETROS DE ENTRENAMIENTO
+-----------------------------
+- Épocas: 30
+- Batch size: 64
+- Learning rate inicial: 5e-4
+- Learning rate final: 1e-4 (reducido en época 21)
+- Optimizador: Adam
+- Función de pérdida: Categorical Crossentropy
+- Early stopping: Activado
+- Class weights: Activado
+
+4. RESULTADOS DEL ENTRENAMIENTO
+------------------------------
+Precisión final:
+- Conjunto de prueba: 98.60%
+- Señales AM: 97.41%
+- Pérdida final: 0.0426
+
+Progreso por épocas:
+- Época 1: 78.35%
+- Época 10: 95.14%
+- Época 20: 95.77%
+- Época 30: 96.71%
+
+5. ANÁLISIS DE ERRORES
+---------------------
+Confusiones detectadas:
+- 141 señales PULSED_Air-Ground-MTI clasificadas como AM_combined
+- Ejemplos guardados en: results/plots/confused_signals
+- Índices de confusión: [149, 289, 446, 831, 1806, 2064, 2364, 3161, 3251, 3366]
+
+6. TIEMPOS DE EJECUCIÓN
+----------------------
+- Tiempo total: 2,465 segundos (41.08 minutos)
+- Tiempo de entrenamiento: 265.29 segundos (4.42 minutos)
+- Tiempo de carga de datos: ~36 minutos
+
+7. ARCHIVOS GENERADOS
+--------------------
+- Modelo guardado: results/models/final_model.h5
+- Métricas de entrenamiento: results/logs/training_results.json
+- Métricas AM: results/logs/am_results.json
+- Gráficos de distribución: results/plots/train_test_distribution.png
+- Señales confundidas: results/plots/confused_signals/
+
+8. CONCLUSIONES
+--------------
+- El modelo alcanza un rendimiento excepcional (98.60% precisión)
+- Excelente manejo de señales AM (97.41% precisión)
+- Convergencia estable sin overfitting
+- Área de mejora: confusión entre PULSED_Air-Ground-MTI y AM_combined
+
+9. RECOMENDACIONES
+-----------------
+1. Investigar las características específicas de las 141 señales confundidas
+2. Considerar técnicas de data augmentation para las clases minoritarias
+3. Evaluar el impacto de diferentes wavelets en la clasificación
+4. Realizar validación cruzada para confirmar la robustez del modelo
+
+=====================================================
+Fin del Reporte 

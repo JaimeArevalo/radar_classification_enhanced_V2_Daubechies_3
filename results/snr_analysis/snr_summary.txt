@@ -1,0 +1,44 @@
+EVALUACIÓN SNR - MODELO RADAR
+========================================
+
+Modelo evaluado: results/models/final_model.h5
+Dataset: /Users/felixsuarez/Downloads/RadComOta2.45GHz.hdf5
+Combinar AM: True
+
+RESULTADOS GENERALES:
+--------------------
+Niveles SNR evaluados: 15
+Rango SNR: -10 a 18 dB
+Total muestras evaluadas: 1,215
+
+MEJOR RENDIMIENTO:
+------------------
+SNR: 0 dB
+Accuracy: 0.9383
+F1-Score: 0.9290
+Muestras: 81
+
+PEOR RENDIMIENTO:
+-----------------
+SNR: -2 dB
+Accuracy: 0.8765
+F1-Score: 0.8633
+Muestras: 81
+
+RESULTADOS POR SNR:
+------------------
+SNR -10 dB: Accuracy=0.9012, F1=0.8681, AM_Acc=1.0000, Samples=81
+SNR  -8 dB: Accuracy=0.9136, F1=0.9003, AM_Acc=1.0000, Samples=81
+SNR  -6 dB: Accuracy=0.8889, F1=0.8561, AM_Acc=0.9630, Samples=81
+SNR  -4 dB: Accuracy=0.9136, F1=0.8910, AM_Acc=1.0000, Samples=81
+SNR  -2 dB: Accuracy=0.8765, F1=0.8633, AM_Acc=0.9259, Samples=81
+SNR   0 dB: Accuracy=0.9383, F1=0.9290, AM_Acc=1.0000, Samples=81
+SNR   2 dB: Accuracy=0.9012, F1=0.8888, AM_Acc=1.0000, Samples=81
+SNR   4 dB: Accuracy=0.9259, F1=0.9179, AM_Acc=0.9630, Samples=81
+SNR   6 dB: Accuracy=0.9259, F1=0.9174, AM_Acc=1.0000, Samples=81
+SNR   8 dB: Accuracy=0.9136, F1=0.9003, AM_Acc=1.0000, Samples=81
+SNR  10 dB: Accuracy=0.8889, F1=0.8772, AM_Acc=0.9630, Samples=81
+SNR  12 dB: Accuracy=0.9383, F1=0.9334, AM_Acc=1.0000, Samples=81
+SNR  14 dB: Accuracy=0.9259, F1=0.9176, AM_Acc=1.0000, Samples=81
+SNR  16 dB: Accuracy=0.9383, F1=0.9290, AM_Acc=1.0000, Samples=81
+SNR  18 dB: Accuracy=0.8765, F1=0.8667, AM_Acc=0.9259, Samples=81
